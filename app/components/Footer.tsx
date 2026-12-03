@@ -140,7 +140,10 @@ export function Footer() {
                   />
                   <circle cx="12" cy="10.8" r="2.1" stroke="currentColor" strokeWidth="1.6" />
                 </svg>
-                <span>Dubai, UAE</span>
+                <span>
+                  Office 1914, 19th Floor, The Metropolis Tower,
+                  Business Bay, Dubai, United Arab Emirates
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="mt-0.5 shrink-0 text-primary" aria-hidden="true">

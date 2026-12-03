@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "../components/Reveal";
-import { CONTACT, getTelHref } from "../lib/contact";
+import { CONTACT, OFFICES, getTelHref } from "../lib/contact";
 import { AwardsGallery, type AwardItem } from "./AwardsGallery";
 
 export const metadata: Metadata = {
@@ -1124,7 +1124,14 @@ export default function AboutPage() {
                         Address
                       </dt>
                       <dd className="mt-0.5 font-semibold text-foreground">
-                        {CONTACT.poBox}
+                        {OFFICES[0].name}
+                        <span className="mt-0.5 block font-normal text-secondary">
+                          {OFFICES[0].lines.map((line) => (
+                            <span key={line} className="block">
+                              {line}
+                            </span>
+                          ))}
+                        </span>
                       </dd>
                     </div>
                     <div>
@@ -1162,6 +1169,27 @@ export default function AboutPage() {
                       </dd>
                     </div>
                   </dl>
+                  <div className="mt-4 border-t border-(--color-border-accent)/40 pt-4">
+                    <p className="text-[11px] font-semibold tracking-wide text-primary uppercase">
+                      Other Offices
+                    </p>
+                    <ul className="mt-2.5 flex list-none flex-col gap-3">
+                      {OFFICES.slice(1).map((office) => (
+                        <li key={`${office.name}-${office.city}-${office.tag}`}>
+                          <p className="text-[12.5px] font-semibold text-foreground sm:text-[13px]">
+                            {office.name} — {office.city}, {office.country}
+                          </p>
+                          <address className="mt-0.5 text-[12.5px] leading-snug text-secondary not-italic sm:text-[13px]">
+                            {office.lines.map((line) => (
+                              <span key={line} className="block">
+                                {line}
+                              </span>
+                            ))}
+                          </address>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </Reveal>
             </div>

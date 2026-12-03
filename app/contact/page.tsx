@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PhoneIcon, WhatsAppIcon } from "@/app/components/icons";
-import { CONTACT, getTelHref, getWhatsAppHref } from "@/app/lib/contact";
+import { CONTACT, OFFICES, getTelHref, getWhatsAppHref } from "@/app/lib/contact";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -134,6 +134,11 @@ export default function ContactPage() {
                   Dubai, UAE
                 </p>
                 <p className="mt-1.5 text-[12.5px] leading-snug text-secondary sm:mt-2 sm:text-[13px] sm:leading-relaxed">
+                  Lifestyle Aesthetics Trading LLC<br />
+                  Office 1914, 19th Floor, The Metropolis Tower,
+                  Business Bay, Dubai, United Arab Emirates
+                </p>
+                <p className="mt-1.5 text-[12.5px] leading-snug text-secondary sm:mt-2 sm:text-[13px] sm:leading-relaxed">
                   Since 2011, supplying clinics across the Middle East.
                 </p>
               </div>
@@ -253,6 +258,46 @@ export default function ContactPage() {
                     Headquarters
                   </p>
                 ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-(--color-background-white) py-10 sm:py-16">
+        <div className="mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+            <div>
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.22em]">
+                Our Offices
+              </p>
+              <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.08] font-semibold tracking-[-0.02em] text-foreground sm:mt-3 sm:text-[clamp(1.9rem,3.2vw,2.7rem)]">
+                Find us across the region.
+              </h2>
+            </div>
+            <p className="max-w-sm text-[14px] leading-snug text-secondary sm:leading-relaxed">
+              Our registered offices and warehouse in the UAE, Qatar, and Syria.
+            </p>
+          </div>
+          <ul className="mt-5 grid list-none gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+            {OFFICES.map((office) => (
+              <li
+                key={`${office.name}-${office.city}-${office.tag}`}
+                className="rounded-xl border border-border bg-(--color-background) p-4 sm:rounded-2xl sm:p-5"
+              >
+                <p className="text-[11px] font-semibold tracking-wide text-primary uppercase">
+                  {office.tag}
+                </p>
+                <p className="mt-2 text-[14px] font-semibold text-foreground sm:text-[15px]">
+                  {office.name}
+                </p>
+                <address className="mt-1.5 text-[13px] leading-snug text-secondary not-italic sm:text-[13.5px] sm:leading-relaxed">
+                  {office.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
               </li>
             ))}
           </ul>
