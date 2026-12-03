@@ -129,14 +129,14 @@ const poses = [
 
 export function WhyPartner() {
   return (
-    <section className="relative overflow-hidden bg-(--color-background-white) py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-(--color-background-white) py-10 sm:py-16 lg:py-20">
       {/* Ambient glow behind the fan */}
       <div
         className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[52rem] -translate-x-1/2 rounded-full bg-primary/[0.07] blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
+      <div className="relative mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
         <Reveal>
           <header className="mx-auto max-w-3xl text-center">
             <p className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.28em] text-primary uppercase">
@@ -150,13 +150,13 @@ export function WhyPartner() {
                 aria-hidden="true"
               />
             </p>
-            <h2 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground">
+            <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.9rem,3.4vw,2.85rem)]">
               More Than Products.{" "}
               <span className="font-medium italic text-primary">
                 Complete Partnership.
               </span>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-[14px] leading-relaxed text-secondary sm:mt-4 sm:text-base">
               Five pillars behind every supply agreement - so your team can
               stock, operate, and sell with confidence.
             </p>
@@ -164,7 +164,7 @@ export function WhyPartner() {
         </Reveal>
 
         {/* The dealt hand */}
-        <div className="relative mt-12 sm:mt-14 lg:mt-10">
+        <div className="relative mt-6 sm:mt-14 lg:mt-10">
           {/* Dashed guide arc */}
           <svg
             viewBox="0 0 1200 260"
@@ -181,16 +181,16 @@ export function WhyPartner() {
             />
           </svg>
 
-          <ul className="relative grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:justify-center lg:gap-0 lg:-space-x-5 lg:pt-6 lg:pb-16 xl:-space-x-4">
+          <ul className="relative -mx-5 flex list-none snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:flex lg:justify-center lg:gap-0 lg:-space-x-5 lg:pt-6 lg:pb-16 xl:-space-x-4 [&::-webkit-scrollbar]:hidden">
             {reasons.map((reason, index) => (
               <li
                 key={reason.title}
-                className={`${index === reasons.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""} lg:w-[228px] lg:shrink-0 xl:w-[248px]`}
+                className={`${index === reasons.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""} w-[15.25rem] shrink-0 snap-start sm:w-auto sm:shrink lg:w-[228px] lg:shrink-0 xl:w-[248px]`}
                 style={{ zIndex: poses[index].z }}
               >
                 <Reveal delay={index * 110} className="h-full">
                   <article
-                    className={`group relative h-full rounded-[1.5rem] border border-(--color-border-accent)/60 bg-white p-5 shadow-(--shadow-card) transition-[transform,box-shadow,border-color] duration-500 ease-out hover:z-20 hover:border-primary/50 hover:shadow-(--shadow-hover) sm:p-6 ${poses[index].pose} lg:hover:[transform:rotate(0deg)_translateY(-14px)_scale(1.03)]`}
+                    className={`group relative h-full rounded-[1.25rem] border border-(--color-border-accent)/60 bg-white p-4 shadow-(--shadow-card) transition-[transform,box-shadow,border-color] duration-500 ease-out hover:z-20 hover:border-primary/50 hover:shadow-(--shadow-hover) sm:rounded-[1.5rem] sm:p-6 ${poses[index].pose} lg:hover:[transform:rotate(0deg)_translateY(-14px)_scale(1.03)]`}
                   >
                     {/* Suit-style corner marks, like a playing card */}
                     <span

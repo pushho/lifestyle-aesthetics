@@ -101,7 +101,7 @@ function BrandCard({
         href={brand.href}
         tabIndex={duplicate ? -1 : undefined}
         aria-label={duplicate ? undefined : brand.name}
-        className="group/card relative flex h-[76px] w-[168px] items-center justify-center overflow-hidden rounded-2xl border border-[#f3dbe8] bg-white/75 px-5 shadow-[0_2px_14px_rgba(184,11,105,0.05)] backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/40 hover:bg-white hover:shadow-[0_18px_36px_-14px_rgba(233,12,135,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none sm:h-[84px] sm:w-[192px]"
+        className="group/card relative flex h-16 w-[140px] items-center justify-center overflow-hidden rounded-xl border border-[#f3dbe8] bg-white/75 px-4 shadow-[0_2px_14px_rgba(184,11,105,0.05)] backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/40 hover:bg-white hover:shadow-[0_18px_36px_-14px_rgba(233,12,135,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none sm:h-[84px] sm:w-[192px] sm:rounded-2xl sm:px-5"
       >
         {/* Index */}
         <span
@@ -146,17 +146,18 @@ function BrandCard({
 export function BrandStrip() {
   return (
     <section
+      id="brands"
       aria-label="Our brands"
       className="relative isolate overflow-hidden border-b border-[#f6d9e8] bg-[linear-gradient(180deg,#ffffff_0%,#fff5fa_52%,#ffffff_100%)]"
     >
       {/* Mirror reflection of the hero image, fading into the strip */}
       <div
         aria-hidden="true"
-        className="relative h-36 overflow-hidden [mask-image:linear-gradient(to_bottom,black_35%,transparent_98%)] sm:h-38"
+        className="relative h-16 overflow-hidden [mask-image:linear-gradient(to_bottom,black_35%,transparent_98%)] sm:h-36"
       >
         {/* Same size / crop as the hero (83vh) so the flipped copy
             aligns perfectly with the hero's bottom edge */}
-        <div className="absolute inset-x-0 top-0 h-[83vh] -scale-y-100 opacity-95 blur-[1px] saturate-[0.9]">
+        <div className="absolute inset-x-0 top-0 h-[min(32rem,78svh)] -scale-y-100 opacity-95 blur-[1px] saturate-[0.9] sm:h-[min(36rem,82svh)] lg:h-[83vh]">
           <Image
             src="/assets/bg/hero_bg6.png"
             alt=""
@@ -199,7 +200,7 @@ export function BrandStrip() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(233,12,135,0.13)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"
       />
 
-      <div className="relative z-10 mx-auto -mt-14 max-w-430 px-6 sm:-mt-20 sm:px-10 xl:px-16">
+      <div className="relative z-10 mx-auto -mt-6 max-w-430 px-5 sm:-mt-14 sm:px-10 xl:px-16">
         {/* Heading */}
         <div className="animate-fade-up flex flex-col items-center text-center">
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] font-semibold tracking-[0.28em] text-primary uppercase">
@@ -227,7 +228,7 @@ export function BrandStrip() {
       </div>
 
       {/* Infinite marquee - pauses on hover / focus */}
-      <div className="group/marquee relative mt-8 pb-10 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto sm:pb-12">
+      <div className="group/marquee relative mt-5 pb-6 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto sm:mt-8 sm:pb-12">
         <div className="animate-marquee flex w-max will-change-transform group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused] motion-reduce:animate-none">
           {[false, true].map((duplicate) => (
             <ul

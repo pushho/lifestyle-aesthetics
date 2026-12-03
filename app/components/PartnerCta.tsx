@@ -33,14 +33,14 @@ export function PartnerCta() {
             />
           </svg>
 
-          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-7 py-14 text-center sm:px-10 sm:py-16 lg:py-20">
-            <p className="animate-fade-up text-[11px] font-semibold tracking-[0.22em] text-white/85 uppercase">
+          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 pt-10 pb-16 text-center sm:px-10 sm:py-16 lg:py-20">
+            <p className="animate-fade-up text-[11px] font-semibold tracking-[0.18em] text-white/85 uppercase sm:tracking-[0.22em]">
               Partner With Lifestyle Aesthetics
             </p>
-            <h2 className="animate-fade-up delay-1 mt-3 font-display text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.04] font-semibold tracking-[-0.02em] text-white">
+            <h2 className="animate-fade-up delay-1 mt-2 font-display text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-white sm:mt-3 sm:text-[clamp(2.2rem,3.8vw,3.35rem)] sm:leading-[1.04]">
               Source Products. Grow With Us.
             </h2>
-            <p className="animate-fade-up delay-2 mt-4 max-w-[42ch] text-[15px] leading-relaxed text-white/90 sm:text-base">
+            <p className="animate-fade-up delay-2 mt-3 max-w-[36ch] text-[14px] leading-relaxed text-white/90 sm:mt-4 sm:max-w-[42ch] sm:text-base">
               Work with a Dubai distributor for catalogue access, pricing,
               installation, training, and after-sales support across the region.
             </p>

@@ -129,7 +129,7 @@ export function TrainingSupport() {
   return (
     <section
       id="training"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fff5fa_48%,#ffffff_100%)] py-16 sm:py-20"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fff5fa_48%,#ffffff_100%)] py-10 sm:py-16 lg:py-20"
     >
       {/* Ambient glows */}
       <div
@@ -141,12 +141,12 @@ export function TrainingSupport() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-430 items-center gap-16 px-6 sm:px-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:px-16">
+      <div className="relative mx-auto grid max-w-430 items-center gap-7 px-5 sm:gap-16 sm:px-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:px-16">
         {/* Collage visual: arch image + rotating badge + sticker stats */}
         <Reveal>
-          <div className="relative mx-auto w-full max-w-[380px] pt-6 sm:max-w-[400px]">
-            <div className="rounded-t-[12rem] rounded-b-[2.5rem] border border-primary/15 bg-white/70 p-3 shadow-(--shadow-card) backdrop-blur-sm sm:p-3.5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[11rem] rounded-b-[1.75rem]">
+          <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[400px] sm:pt-6">
+            <div className="rounded-t-[9rem] rounded-b-[2rem] border border-primary/15 bg-white/70 p-2.5 shadow-(--shadow-card) backdrop-blur-sm sm:rounded-t-[12rem] sm:rounded-b-[2.5rem] sm:p-3.5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-t-[7rem] rounded-b-[1.25rem] sm:aspect-[4/5] sm:rounded-t-[11rem] sm:rounded-b-[1.75rem]">
                 <Image
                   src="/education.png"
                   alt="Hands-on product training for aesthetic professionals"
@@ -159,7 +159,7 @@ export function TrainingSupport() {
 
             {/* Rotating circular-text badge */}
             <div
-              className="absolute -top-2 -right-2 h-24 w-24 sm:-right-6 sm:h-28 sm:w-28"
+              className="absolute top-1 right-1 h-20 w-20 sm:-top-2 sm:-right-4 sm:h-28 sm:w-28"
               aria-hidden="true"
             >
               <div className="relative h-full w-full rounded-full bg-white shadow-(--shadow-card) ring-1 ring-(--color-border-accent)">
@@ -190,7 +190,7 @@ export function TrainingSupport() {
             {stats.map((stat) => (
               <span
                 key={stat.text}
-                className={`absolute flex items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/90 px-4 py-2 text-[12px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm ${stat.className}`}
+                className={`absolute hidden items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/90 px-4 py-2 text-[12px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm md:flex ${stat.className}`}
               >
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-primary"
@@ -200,6 +200,16 @@ export function TrainingSupport() {
               </span>
             ))}
           </div>
+          <ul className="mx-auto mt-5 flex max-w-[340px] list-none flex-wrap justify-center gap-2 md:hidden">
+            {stats.map((stat) => (
+              <li key={stat.text}>
+                <span className="flex items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/90 px-3 py-1.5 text-[12px] font-semibold text-foreground shadow-(--shadow-card)">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                  {stat.text}
+                </span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         {/* Content */}
@@ -213,7 +223,7 @@ export function TrainingSupport() {
               />
             </p>
 
-            <h2 className="mt-4 font-display text-[clamp(1.9rem,3vw,2.8rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground">
+            <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.9rem,3vw,2.8rem)] sm:leading-[1.1]">
               More Than Products.
               <br />
               <span className="font-medium italic text-primary">
@@ -221,7 +231,7 @@ export function TrainingSupport() {
               </span>
             </h2>
 
-            <p className="mt-5 text-[15px] leading-relaxed text-secondary sm:text-base">
+            <p className="mt-3 text-[14px] leading-relaxed text-secondary sm:mt-5 sm:text-base">
               Product orientation, hands-on training, and round-table
               workshops, with marketing, device installation, warehousing, and
               technical assistance after the sale.
@@ -229,7 +239,7 @@ export function TrainingSupport() {
           </Reveal>
 
           <Reveal delay={120}>
-            <ul className="mt-8 flex list-none flex-wrap gap-x-3 gap-y-3.5">
+            <ul className="mt-5 flex list-none flex-wrap gap-2 sm:mt-8 sm:gap-x-3 sm:gap-y-3.5">
               {services.map((service) => (
                 <li
                   key={service.label}
@@ -247,7 +257,7 @@ export function TrainingSupport() {
           <Reveal delay={200}>
             <Link
               href="/services/clinical-training"
-              className="mt-9 inline-flex w-fit items-center gap-1.5 rounded-full bg-(--color-button-primary) px-6 py-3 text-[13px] font-semibold text-white transition-all hover:bg-(--color-button-primary-hover) hover:shadow-(--shadow-hover)"
+              className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-(--color-button-primary) px-4 py-2.5 text-[13px] font-semibold text-white transition-all hover:bg-(--color-button-primary-hover) hover:shadow-(--shadow-hover) sm:mt-9 sm:px-6 sm:py-3"
             >
               Explore Our Support Services
               <span aria-hidden="true">→</span>

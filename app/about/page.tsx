@@ -434,8 +434,8 @@ export default function AboutPage() {
 
         <div className="relative mx-auto grid max-w-430 items-center lg:min-h-[480px] lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] xl:min-h-[520px]">
           {/* Left copy */}
-          <div className="relative z-10 flex flex-col justify-center px-6 pt-10 pb-4 sm:px-10 lg:py-12 xl:pl-16 xl:pr-0">
-            <p className="animate-fade-up flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">
+          <div className="relative z-10 flex flex-col justify-center px-5 pt-8 pb-3 sm:px-10 sm:pt-10 sm:pb-4 lg:py-12 xl:pl-16 xl:pr-0">
+            <p className="animate-fade-up flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.22em]">
               Lifestyle Aesthetics Group
               <span
                 className="hidden h-px w-12 bg-primary/40 sm:block"
@@ -443,37 +443,37 @@ export default function AboutPage() {
               />
             </p>
 
-            <h1 className="animate-fade-up delay-1 mt-3.5 max-w-[18ch] font-display text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.015em] text-foreground">
+            <h1 className="animate-fade-up delay-1 mt-2.5 max-w-[18ch] font-display text-[1.7rem] leading-[1.08] font-semibold tracking-[-0.015em] text-foreground sm:mt-3.5 sm:text-[clamp(2.2rem,4.4vw,3.5rem)] sm:leading-[1.06]">
               A Trusted Partner{" "}
               <span className="block font-medium italic text-primary">
                 in Medical Aesthetics
               </span>
             </h1>
 
-            <p className="animate-fade-up delay-2 mt-4 max-w-md text-[15px] leading-relaxed text-secondary sm:text-base">
+            <p className="animate-fade-up delay-2 mt-3 max-w-md text-[14px] leading-snug text-secondary sm:mt-4 sm:text-base sm:leading-relaxed">
               Founded in Dubai in December 2011, Lifestyle Aesthetics is
               committed to delivering safe, effective aesthetic, anti-aging, and
               cosmeceutical solutions for practitioners across the Middle East.
             </p>
 
-            <div className="animate-fade-up delay-3 mt-6 flex flex-wrap items-center gap-3.5">
+            <div className="animate-fade-up delay-3 mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3.5">
               <a
                 href="#our-story"
-                className="inline-flex items-center gap-2 rounded-full bg-(--color-button-primary) px-6 py-3 text-[13.5px] font-semibold text-white shadow-(--shadow-card) transition-all hover:bg-(--color-button-primary-hover) hover:shadow-(--shadow-hover)"
+                className="inline-flex items-center gap-2 rounded-full bg-(--color-button-primary) px-4 py-2.5 text-[13px] font-semibold text-white shadow-(--shadow-card) transition-all hover:bg-(--color-button-primary-hover) hover:shadow-(--shadow-hover) sm:px-6 sm:py-3 sm:text-[13.5px]"
               >
                 Our Story
                 <span aria-hidden="true">→</span>
               </a>
               <a
                 href="#awards"
-                className="inline-flex items-center rounded-full border border-primary/35 bg-white/70 px-6 py-3 text-[13.5px] font-semibold text-primary-dark backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary-light"
+                className="inline-flex items-center rounded-full border border-primary/35 bg-white/70 px-4 py-2.5 text-[13px] font-semibold text-primary-dark backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary-light sm:px-6 sm:py-3 sm:text-[13.5px]"
               >
                 Awards &amp; Recognition
               </a>
             </div>
 
             {/* Sticker stat pills */}
-            <div className="animate-fade-up delay-4 mt-7 flex flex-wrap gap-x-3 gap-y-3">
+            <div className="animate-fade-up delay-4 mt-5 flex flex-wrap gap-x-2 gap-y-2 sm:mt-7 sm:gap-x-3 sm:gap-y-3">
               {[
                 "Est. Dec 2011 · Dubai",
                 "8+ Global Brands",
@@ -481,7 +481,7 @@ export default function AboutPage() {
               ].map((text, index) => (
                 <span
                   key={text}
-                  className={`${index % 2 === 0 ? "-rotate-1" : "rotate-1"} flex items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/90 px-4 py-2 text-[12px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm transition-transform duration-300 ease-out hover:rotate-0`}
+                  className={`${index % 2 === 0 ? "-rotate-1" : "rotate-1"} flex items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/90 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm transition-transform duration-300 ease-out hover:rotate-0 sm:px-4 sm:py-2 sm:text-[12px]`}
                 >
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-primary"
@@ -494,7 +494,7 @@ export default function AboutPage() {
           </div>
 
           {/* Right product visual - compact height, still fills width */}
-          <div className="relative z-[1] flex min-h-[360px] items-end justify-center sm:min-h-[420px] lg:min-h-full lg:items-end lg:justify-center">
+          <div className="relative z-[1] flex min-h-[240px] items-end justify-center sm:min-h-[420px] lg:min-h-full lg:items-end lg:justify-center">
             <div
               className="pointer-events-none absolute bottom-[4%] left-1/2 h-28 w-[75%] -translate-x-1/2 rounded-[100%] bg-primary/28 blur-3xl"
               aria-hidden="true"
@@ -504,7 +504,7 @@ export default function AboutPage() {
               aria-hidden="true"
             />
 
-            <div className="animate-image-reveal relative -mb-2 h-[min(72vw,440px)] w-[min(100%,560px)] sm:h-[min(62vw,480px)] lg:mb-0 lg:h-[500px] lg:w-[112%] lg:max-w-none lg:-translate-x-[6%] xl:h-[520px] xl:w-[118%]">
+            <div className="animate-image-reveal relative -mb-2 h-[min(58vw,280px)] w-[min(100%,560px)] sm:h-[min(62vw,480px)] lg:mb-0 lg:h-[500px] lg:w-[112%] lg:max-w-none lg:-translate-x-[6%] xl:h-[520px] xl:w-[118%]">
               <Image
                 src="/about/about_hero.png"
                 alt="Aesthetic device and professional skincare products from the Lifestyle Aesthetics portfolio"
@@ -519,16 +519,16 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Vision, Mission & Core Values */}
-      <section className="relative overflow-hidden bg-(--color-background-white) py-16 sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-(--color-background-white) py-10 sm:py-16 lg:py-24">
         <div
           className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[52rem] -translate-x-1/2 rounded-full bg-primary/[0.07] blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
+        <div className="relative mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
           <Reveal>
             <header className="mx-auto max-w-3xl text-center">
-              <p className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.28em] text-primary uppercase">
+              <p className="flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold tracking-[0.2em] text-primary uppercase sm:text-[11px] sm:tracking-[0.28em]">
                 <span
                   className="hidden h-px w-14 bg-gradient-to-r from-transparent to-primary/60 sm:block"
                   aria-hidden="true"
@@ -539,7 +539,7 @@ export default function AboutPage() {
                   aria-hidden="true"
                 />
               </p>
-              <h2 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground">
+              <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.9rem,3.4vw,2.85rem)]">
                 Guided by Purpose.{" "}
                 <span className="font-medium italic text-primary">
                   Grounded in Values.
@@ -549,46 +549,46 @@ export default function AboutPage() {
           </Reveal>
 
           {/* Vision & Mission — full editorial two-column feature */}
-          <div className="mt-11 grid grid-cols-1 gap-5 lg:grid-cols-2 sm:mt-12">
+          <div className="mt-6 grid grid-cols-1 gap-3.5 sm:mt-12 sm:gap-5 lg:grid-cols-2">
             {visionAndMission.map((item, idx) => (
               <Reveal key={item.label} delay={idx * 110} className="h-full">
-                <article className="group relative flex h-full flex-col justify-between rounded-[1.75rem] border border-(--color-border-accent)/60 bg-white p-7 shadow-(--shadow-card) transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-(--shadow-hover) sm:p-8">
+                <article className="group relative flex h-full flex-col justify-between rounded-[1.25rem] border border-(--color-border-accent)/60 bg-white p-4 shadow-(--shadow-card) transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-(--shadow-hover) sm:rounded-[1.75rem] sm:p-8">
                   <span
                     aria-hidden="true"
-                    className="font-display absolute top-6 right-7 text-sm font-semibold text-primary/30 transition-colors duration-500 group-hover:text-primary"
+                    className="font-display absolute top-4 right-4 text-xs font-semibold text-primary/30 transition-colors duration-500 group-hover:text-primary sm:top-6 sm:right-7 sm:text-sm"
                   >
                     {item.index}
                   </span>
 
                   <div>
-                    <div className="flex items-center gap-3.5">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary ring-1 ring-(--color-border-accent) transition-colors duration-500 group-hover:bg-primary group-hover:text-white group-hover:ring-primary">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary ring-1 ring-(--color-border-accent) transition-colors duration-500 group-hover:bg-primary group-hover:text-white group-hover:ring-primary sm:h-12 sm:w-12">
                         {item.icon}
                       </span>
-                      <p className="text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">
+                      <p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.22em]">
                         {item.label}
                       </p>
                     </div>
 
-                    <h3 className="mt-5 font-display text-[clamp(1.35rem,2.1vw,1.7rem)] leading-tight font-semibold text-foreground">
+                    <h3 className="mt-3.5 font-display text-[1.2rem] leading-tight font-semibold text-foreground sm:mt-5 sm:text-[clamp(1.35rem,2.1vw,1.7rem)]">
                       {item.headline}
                     </h3>
 
-                    <p className="mt-3.5 text-[14px] leading-relaxed text-secondary sm:text-[14.5px]">
+                    <p className="mt-2.5 text-[13.5px] leading-snug text-secondary sm:mt-3.5 sm:text-[14.5px] sm:leading-relaxed">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-border/70 pt-5">
+                  <div className="mt-4 border-t border-border/70 pt-3.5 sm:mt-6 sm:pt-5">
                     {item.highlightsLabel ? (
-                      <p className="mb-2.5 text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">
+                      <p className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-muted uppercase sm:mb-2.5 sm:text-[11px] sm:tracking-[0.18em]">
                         {item.highlightsLabel}
                       </p>
                     ) : null}
-                    <ul className="flex list-none flex-wrap gap-2">
+                    <ul className="flex list-none flex-wrap gap-1.5 sm:gap-2">
                       {item.highlights.map((tag) => (
                         <li key={tag}>
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-(--color-border-accent)/70 bg-(--color-background-soft) px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors duration-300 group-hover:border-primary/40">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-(--color-border-accent)/70 bg-(--color-background-soft) px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors duration-300 group-hover:border-primary/40 sm:px-3 sm:py-1.5 sm:text-[12px]">
                             <span
                               className="h-1.5 w-1.5 rounded-full bg-primary"
                               aria-hidden="true"
@@ -605,48 +605,51 @@ export default function AboutPage() {
           </div>
 
           {/* 4 Core Values — full definitions from old About Us page */}
-          <div className="mt-10 sm:mt-12">
+          <div className="mt-8 sm:mt-12">
             <Reveal>
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                <h3 className="font-display text-[clamp(1.45rem,2.3vw,1.9rem)] leading-tight font-semibold text-foreground">
+              <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between sm:gap-2">
+                <h3 className="font-display text-[1.35rem] leading-tight font-semibold text-foreground sm:text-[clamp(1.45rem,2.3vw,1.9rem)]">
                   Our Core{" "}
                   <span className="font-medium italic text-primary">
                     Values
                   </span>
                 </h3>
-                <p className="text-[13.5px] text-secondary">
+                <p className="text-[13px] text-secondary sm:text-[13.5px]">
                   Four principles behind every product, clinical training, and
                   partnership since 2011.
                 </p>
               </div>
             </Reveal>
 
-            <ul className="mt-6 grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="-mx-5 mt-5 flex list-none snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
               {coreValues.map((value, index) => (
-                <li key={value.title}>
+                <li
+                  key={value.title}
+                  className="w-[15.5rem] shrink-0 snap-start sm:w-auto"
+                >
                   <Reveal delay={index * 90} className="h-full">
-                    <article className="group relative h-full rounded-[1.5rem] border border-(--color-border-accent)/55 bg-(--color-background) p-6 shadow-(--shadow-card) transition-[transform,box-shadow,border-color,background-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/50 hover:bg-white hover:shadow-(--shadow-hover)">
+                    <article className="group relative h-full rounded-[1.25rem] border border-(--color-border-accent)/55 bg-(--color-background) p-4 shadow-(--shadow-card) transition-[transform,box-shadow,border-color,background-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/50 hover:bg-white hover:shadow-(--shadow-hover) sm:rounded-[1.5rem] sm:p-6">
                       <span
                         aria-hidden="true"
-                        className="font-display absolute top-5 right-6 text-xs font-semibold text-primary/30 transition-colors duration-500 group-hover:text-primary"
+                        className="font-display absolute top-4 right-4 text-xs font-semibold text-primary/30 transition-colors duration-500 group-hover:text-primary sm:top-5 sm:right-6"
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="absolute right-6 bottom-5 text-[10px] text-primary/30 transition-colors duration-500 group-hover:text-primary"
+                        className="absolute right-4 bottom-4 text-[10px] text-primary/30 transition-colors duration-500 group-hover:text-primary sm:right-6 sm:bottom-5"
                       >
                         ✦
                       </span>
 
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-light text-primary ring-1 ring-(--color-border-accent) transition-colors duration-500 group-hover:bg-primary group-hover:text-white group-hover:ring-primary">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-light text-primary ring-1 ring-(--color-border-accent) transition-colors duration-500 group-hover:bg-primary group-hover:text-white group-hover:ring-primary sm:h-11 sm:w-11">
                         {value.icon}
                       </span>
 
-                      <h4 className="mt-4 font-display text-[1.25rem] leading-tight font-semibold text-foreground">
+                      <h4 className="mt-3 font-display text-[1.1rem] leading-tight font-semibold text-foreground sm:mt-4 sm:text-[1.25rem]">
                         {value.title}
                       </h4>
-                      <p className="mt-2.5 text-[13.5px] leading-relaxed text-secondary">
+                      <p className="mt-2 line-clamp-5 text-[12.5px] leading-snug text-secondary sm:mt-2.5 sm:line-clamp-none sm:text-[13.5px] sm:leading-relaxed">
                         {value.description}
                       </p>
                     </article>
@@ -661,7 +664,7 @@ export default function AboutPage() {
       {/* 3. Our Story + At a Glance */}
       <section
         id="our-story"
-        className="relative scroll-mt-8 overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fff5fa_48%,#ffffff_100%)] py-16 sm:py-20 lg:py-24"
+        className="relative scroll-mt-8 overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fff5fa_48%,#ffffff_100%)] py-10 sm:py-16 lg:py-24"
       >
         {/* Ambient glows */}
         <div
@@ -673,12 +676,12 @@ export default function AboutPage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
-          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12 xl:gap-16">
+        <div className="relative mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12 xl:gap-16">
             {/* Left copy */}
             <div>
               <Reveal>
-                <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">
+                <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.22em]">
                   Our Story
                   <span
                     className="hidden h-px w-12 bg-primary/40 sm:block"
@@ -686,7 +689,7 @@ export default function AboutPage() {
                   />
                 </p>
 
-                <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground">
+                <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(2rem,3.8vw,3.1rem)]">
                   A Journey of{" "}
                   <span className="block font-medium italic text-primary">
                     Aesthetic Excellence
@@ -696,18 +699,18 @@ export default function AboutPage() {
 
               <Reveal delay={120}>
                 {/* Etymology callout */}
-                <figure className="mt-7 flex gap-4 rounded-2xl border border-(--color-border-accent)/50 bg-white/80 p-5 shadow-(--shadow-card) backdrop-blur-sm sm:gap-5 sm:p-6">
+                <figure className="mt-5 flex gap-3 rounded-xl border border-(--color-border-accent)/50 bg-white/80 p-4 shadow-(--shadow-card) backdrop-blur-sm sm:mt-7 sm:gap-5 sm:rounded-2xl sm:p-6">
                   <span
-                    className="font-display text-4xl leading-none text-primary"
+                    className="font-display text-3xl leading-none text-primary sm:text-4xl"
                     aria-hidden="true"
                   >
                     &ldquo;
                   </span>
                   <div>
-                    <p className="font-display text-lg font-semibold italic text-foreground sm:text-xl">
+                    <p className="font-display text-base font-semibold italic text-foreground sm:text-xl">
                       aisth&#275;tikos
                     </p>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-secondary sm:text-[14px]">
+                    <p className="mt-1 text-[13px] leading-snug text-secondary sm:mt-1.5 sm:text-[14px] sm:leading-relaxed">
                       From the Greek - a perception of beauty by the senses.
                       The philosophy our entire journey is built on.
                     </p>
@@ -716,7 +719,7 @@ export default function AboutPage() {
               </Reveal>
 
               <Reveal delay={200}>
-                <div className="mt-6 space-y-4 text-[14.5px] leading-relaxed text-secondary sm:text-[15px]">
+                <div className="mt-4 space-y-3 text-[14px] leading-snug text-secondary sm:mt-6 sm:space-y-4 sm:text-[15px] sm:leading-relaxed">
                   <p>
                     Founded in Dubai in{" "}
                     <strong className="font-semibold text-foreground">
@@ -742,9 +745,9 @@ export default function AboutPage() {
 
             {/* Right: real portfolio mosaic */}
             <Reveal delay={150}>
-              <div className="relative mx-auto w-full max-w-[560px] pt-6 lg:max-w-none">
+              <div className="relative mx-auto w-full max-w-[560px] pt-4 sm:pt-6 lg:max-w-none">
                 <div
-                  className="grid aspect-[5/4] grid-cols-6 grid-rows-6 gap-2 sm:aspect-[5/4] sm:gap-2.5 lg:aspect-16/11"
+                  className="grid aspect-[5/4] grid-cols-6 grid-rows-6 gap-1.5 sm:aspect-[5/4] sm:gap-2.5 lg:aspect-16/11"
                   aria-label="Portfolio of brands and products we distribute"
                 >
                   {/* Large device tile */}
@@ -847,7 +850,7 @@ export default function AboutPage() {
 
                 {/* Rotating circular-text badge */}
                 <div
-                  className="absolute -top-3 -right-2 h-24 w-24 sm:-right-5 sm:h-28 sm:w-28"
+                  className="absolute -top-2 -right-1 h-16 w-16 sm:-top-3 sm:-right-5 sm:h-28 sm:w-28"
                   aria-hidden="true"
                 >
                   <div className="relative h-full w-full rounded-full bg-white shadow-(--shadow-card) ring-1 ring-(--color-border-accent)">
@@ -875,7 +878,7 @@ export default function AboutPage() {
                 </div>
 
                 {/* Sticker stat pill */}
-                <span className="absolute -bottom-4 left-6 flex -rotate-2 items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/90 px-4 py-2 text-[12px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm sm:left-8">
+                <span className="absolute -bottom-3 left-4 flex -rotate-2 items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/90 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm sm:-bottom-4 sm:left-8 sm:px-4 sm:py-2 sm:text-[12px]">
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-primary"
                     aria-hidden="true"
@@ -888,10 +891,10 @@ export default function AboutPage() {
 
           {/* At a Glance banner */}
           <Reveal delay={100}>
-            <div className="mt-16 rounded-[2rem] border border-(--color-border-accent)/45 bg-white/85 px-6 py-8 shadow-(--shadow-card) backdrop-blur-sm sm:mt-20 sm:rounded-[2.5rem] sm:px-10 sm:py-10 lg:px-12">
-              <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)] lg:gap-6">
+            <div className="mt-10 rounded-[1.5rem] border border-(--color-border-accent)/45 bg-white/85 px-4 py-5 shadow-(--shadow-card) backdrop-blur-sm sm:mt-20 sm:rounded-[2.5rem] sm:px-10 sm:py-10 lg:px-12">
+              <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)] lg:gap-6 sm:gap-8">
                 <div>
-                  <h3 className="font-display text-[clamp(1.65rem,2.6vw,2.2rem)] leading-[1.12] font-semibold text-foreground">
+                  <h3 className="font-display text-[1.4rem] leading-[1.12] font-semibold text-foreground sm:text-[clamp(1.65rem,2.6vw,2.2rem)]">
                     Lifestyle Aesthetics
                     <span className="block font-medium italic text-primary">
                       at a Glance
@@ -899,19 +902,19 @@ export default function AboutPage() {
                   </h3>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-x-0">
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 sm:gap-x-0 sm:gap-y-8">
                   {stats.map((stat) => (
                     <div
                       key={stat.label}
                       className="group flex flex-col items-start sm:border-l sm:border-(--color-border-accent)/60 sm:px-6 lg:px-7"
                     >
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-light text-primary ring-1 ring-(--color-border-accent) transition-colors duration-500 group-hover:bg-primary group-hover:text-white group-hover:ring-primary">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-light text-primary ring-1 ring-(--color-border-accent) transition-colors duration-500 group-hover:bg-primary group-hover:text-white group-hover:ring-primary sm:h-11 sm:w-11">
                         {stat.icon}
                       </span>
-                      <dt className="mt-3 font-display text-[1.35rem] font-bold tracking-tight text-foreground sm:text-[1.5rem]">
+                      <dt className="mt-2 font-display text-[1.15rem] font-bold tracking-tight text-foreground sm:mt-3 sm:text-[1.5rem]">
                         {stat.value}
                       </dt>
-                      <dd className="mt-1 text-[12.5px] leading-snug text-secondary sm:text-[13px]">
+                      <dd className="mt-0.5 text-[12px] leading-snug text-secondary sm:mt-1 sm:text-[13px]">
                         {stat.label}
                       </dd>
                     </div>
@@ -926,24 +929,24 @@ export default function AboutPage() {
       {/* 4. Our People — Real Lifestyle Aesthetics Group Team Photo */}
       <section
         id="team"
-        className="relative scroll-mt-8 overflow-hidden bg-(--color-background-white) py-16 sm:py-20 lg:py-24"
+        className="relative scroll-mt-8 overflow-hidden bg-(--color-background-white) py-10 sm:py-16 lg:py-24"
       >
         <div
           className="pointer-events-none absolute top-1/3 right-[8%] h-64 w-96 rounded-full bg-primary/[0.06] blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
-          <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12">
+        <div className="relative mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
+          <div className="grid items-end gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12 sm:gap-6">
             <Reveal>
-              <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">
+              <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.22em]">
                 Our People
                 <span
                   className="hidden h-px w-12 bg-primary/40 sm:block"
                   aria-hidden="true"
                 />
               </p>
-              <h2 className="mt-4 font-display text-[clamp(1.95rem,3.6vw,2.95rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground">
+              <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.95rem,3.6vw,2.95rem)]">
                 Driven by People.{" "}
                 <span className="font-medium italic text-primary">
                   United by Passion.
@@ -952,8 +955,8 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal delay={120}>
-              <div className="flex flex-col items-start gap-4 lg:pb-1">
-                <p className="text-[14.5px] leading-relaxed text-secondary sm:text-[15px]">
+              <div className="flex flex-col items-start gap-3 lg:pb-1 sm:gap-4">
+                <p className="text-[14px] leading-snug text-secondary sm:text-[15px] sm:leading-relaxed">
                   Behind every device installation, hands-on clinical workshop,
                   and regional supply partnership is our dedicated team of
                   product specialists, clinical educators, biomedical engineers,
@@ -961,7 +964,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="/careers"
-                  className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-primary-dark transition-colors hover:text-primary"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary-dark transition-colors hover:text-primary sm:text-[13.5px]"
                 >
                   Explore Careers in Dubai
                   <span aria-hidden="true">→</span>
@@ -971,8 +974,8 @@ export default function AboutPage() {
           </div>
 
           <Reveal delay={160}>
-            <figure className="relative mt-9 overflow-hidden rounded-[1.75rem] border border-(--color-border-accent)/60 bg-white p-2.5 shadow-(--shadow-card) sm:mt-11 sm:rounded-[2.25rem] sm:p-3.5">
-              <div className="relative overflow-hidden rounded-[1.35rem] bg-[#1a1820] sm:rounded-[1.75rem]">
+            <figure className="relative mt-6 overflow-hidden rounded-[1.25rem] border border-(--color-border-accent)/60 bg-white p-1.5 shadow-(--shadow-card) sm:mt-11 sm:rounded-[2.25rem] sm:p-3.5">
+              <div className="relative overflow-hidden rounded-[1.1rem] bg-[#1a1820] sm:rounded-[1.75rem]">
                 <Image
                   src="/about/team-group.webp"
                   alt="The Lifestyle Aesthetics Group team gathered at the Dubai headquarters"
@@ -985,8 +988,8 @@ export default function AboutPage() {
                   className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent"
                   aria-hidden="true"
                 />
-                <figcaption className="absolute right-4 bottom-3.5 left-4 flex flex-wrap items-center justify-between gap-2 text-white sm:right-6 sm:bottom-5 sm:left-6">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-black/45 px-3.5 py-1.5 text-[12px] font-semibold backdrop-blur-md">
+                <figcaption className="absolute right-3 bottom-2.5 left-3 flex flex-wrap items-center justify-between gap-2 text-white sm:right-6 sm:bottom-5 sm:left-6">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-black/45 px-3 py-1 text-[11px] font-semibold backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-[12px]">
                     <span
                       className="h-1.5 w-1.5 rounded-full bg-primary"
                       aria-hidden="true"
@@ -1006,17 +1009,17 @@ export default function AboutPage() {
       {/* 5. Achievements & Awards */}
       <section
         id="awards"
-        className="relative scroll-mt-8 overflow-hidden bg-[linear-gradient(180deg,#fffcfd_0%,#fff5fa_52%,#ffffff_100%)] py-16 sm:py-20 lg:py-24"
+        className="relative scroll-mt-8 overflow-hidden bg-[linear-gradient(180deg,#fffcfd_0%,#fff5fa_52%,#ffffff_100%)] py-10 sm:py-16 lg:py-24"
       >
         <div
           className="pointer-events-none absolute top-16 left-1/2 h-64 w-[48rem] -translate-x-1/2 rounded-full bg-primary/[0.07] blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
+        <div className="relative mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
           <Reveal>
             <header className="mx-auto max-w-3xl text-center">
-              <p className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.28em] text-primary uppercase">
+              <p className="flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold tracking-[0.2em] text-primary uppercase sm:text-[11px] sm:tracking-[0.28em]">
                 <span
                   className="hidden h-px w-14 bg-gradient-to-r from-transparent to-primary/60 sm:block"
                   aria-hidden="true"
@@ -1027,13 +1030,13 @@ export default function AboutPage() {
                   aria-hidden="true"
                 />
               </p>
-              <h2 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground">
+              <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.9rem,3.4vw,2.85rem)]">
                 Recognized Across{" "}
                 <span className="font-medium italic text-primary">
                   Conferences &amp; Global Partners
                 </span>
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-secondary sm:text-[15.5px]">
+              <p className="mx-auto mt-3 max-w-2xl text-[14px] leading-snug text-secondary sm:mt-4 sm:text-[15.5px] sm:leading-relaxed">
                 Over a decade of industry awards, international distributor
                 distinctions, and medical conference sponsorships across the UAE
                 and Europe. Select any award to inspect it in detail.
@@ -1048,7 +1051,7 @@ export default function AboutPage() {
       {/* 6. Our Presence & Corporate Office */}
       <section
         id="presence"
-        className="relative scroll-mt-8 overflow-hidden bg-(--color-background-white) pt-14 pb-0 sm:pt-18 lg:pt-20"
+        className="relative scroll-mt-8 overflow-hidden bg-(--color-background-white) pt-10 pb-0 sm:pt-16 lg:pt-20"
       >
         <div
           className="pointer-events-none absolute top-8 left-[4%] h-48 w-64 rounded-full bg-primary/[0.07] blur-3xl"
@@ -1056,11 +1059,11 @@ export default function AboutPage() {
         />
 
         <div className="relative mx-auto max-w-430">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-8">
+          <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-8">
             {/* Left copy, locations & corporate HQ */}
-            <div className="relative z-10 px-6 pb-8 sm:px-10 lg:py-12 xl:pl-16 xl:pr-8">
+            <div className="relative z-10 px-5 pb-6 sm:px-10 sm:pb-8 lg:py-12 xl:pl-16 xl:pr-8">
               <Reveal>
-                <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">
+                <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.22em]">
                   Our Presence
                   <span
                     className="hidden h-px w-12 bg-primary/40 sm:block"
@@ -1068,27 +1071,27 @@ export default function AboutPage() {
                   />
                 </p>
 
-                <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground">
+                <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(2rem,3.8vw,3.1rem)]">
                   Serving the{" "}
                   <span className="block font-medium italic text-primary">
                     Middle East Region
                   </span>
                 </h2>
 
-                <p className="mt-4 max-w-md text-[14.5px] leading-relaxed text-secondary sm:text-[15px]">
+                <p className="mt-3 max-w-md text-[14px] leading-snug text-secondary sm:mt-4 sm:text-[15px] sm:leading-relaxed">
                   A strong regional footprint with a commitment to supporting
                   the growth of the aesthetic industry across key markets.
                 </p>
               </Reveal>
 
               <Reveal delay={140}>
-                <ul className="mt-7 flex max-w-lg list-none flex-wrap gap-x-3 gap-y-3.5">
+                <ul className="mt-5 flex max-w-lg list-none flex-wrap gap-x-2 gap-y-2.5 sm:mt-7 sm:gap-x-3 sm:gap-y-3.5">
                   {locations.map((loc) => (
                     <li
                       key={loc.country}
                       className={`${loc.tilt} transition-transform duration-300 ease-out hover:rotate-0`}
                     >
-                      <span className="flex items-center gap-2 rounded-full border border-(--color-border-accent) bg-white px-4 py-2.5 text-[13px] font-semibold text-foreground shadow-[0_2px_12px_rgba(184,11,105,0.08)] transition-colors duration-300 hover:border-primary/50 hover:bg-primary-light">
+                      <span className="flex items-center gap-1.5 rounded-full border border-(--color-border-accent) bg-white px-3 py-1.5 text-[12px] font-semibold text-foreground shadow-[0_2px_12px_rgba(184,11,105,0.08)] transition-colors duration-300 hover:border-primary/50 hover:bg-primary-light sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[13px]">
                         <span className="text-primary" aria-hidden="true">
                           <svg
                             width="15"
@@ -1111,13 +1114,13 @@ export default function AboutPage() {
 
               {/* Main Corporate Office card (from old About Us corporate block) */}
               <Reveal delay={220}>
-                <div className="mt-8 max-w-lg rounded-2xl border border-(--color-border-accent)/60 bg-(--color-background-soft)/75 p-5 shadow-(--shadow-card)">
-                  <p className="text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">
+                <div className="mt-5 max-w-lg rounded-xl border border-(--color-border-accent)/60 bg-(--color-background-soft)/75 p-4 shadow-(--shadow-card) sm:mt-8 sm:rounded-2xl sm:p-5">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.2em]">
                     Main Corporate Office
                   </p>
-                  <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 text-[13px] sm:grid-cols-2">
+                  <dl className="mt-2.5 grid grid-cols-1 gap-x-6 gap-y-2 text-[12.5px] sm:mt-3 sm:grid-cols-2 sm:gap-y-2.5 sm:text-[13px]">
                     <div>
-                      <dt className="text-[11.5px] font-medium text-muted">
+                      <dt className="text-[11px] font-medium text-muted sm:text-[11.5px]">
                         Address
                       </dt>
                       <dd className="mt-0.5 font-semibold text-foreground">
@@ -1125,7 +1128,7 @@ export default function AboutPage() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11.5px] font-medium text-muted">
+                      <dt className="text-[11px] font-medium text-muted sm:text-[11.5px]">
                         Email
                       </dt>
                       <dd className="mt-0.5 font-semibold text-foreground">
@@ -1138,7 +1141,7 @@ export default function AboutPage() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11.5px] font-medium text-muted">
+                      <dt className="text-[11px] font-medium text-muted sm:text-[11.5px]">
                         Telephone
                       </dt>
                       <dd className="mt-0.5 font-semibold text-foreground">
@@ -1151,7 +1154,7 @@ export default function AboutPage() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11.5px] font-medium text-muted">
+                      <dt className="text-[11px] font-medium text-muted sm:text-[11.5px]">
                         Fax
                       </dt>
                       <dd className="mt-0.5 font-semibold text-foreground">
@@ -1165,8 +1168,8 @@ export default function AboutPage() {
 
             {/* Right arched Dubai skyline */}
             <Reveal>
-              <div className="relative min-h-[300px] w-full overflow-hidden sm:min-h-[380px] lg:min-h-[480px]">
-                <div className="relative h-full min-h-[300px] w-full overflow-hidden rounded-tl-[120px] sm:min-h-[380px] sm:rounded-tl-[200px] lg:min-h-[480px] lg:rounded-tl-[260px]">
+              <div className="relative min-h-[220px] w-full overflow-hidden sm:min-h-[380px] lg:min-h-[480px]">
+                <div className="relative h-full min-h-[220px] w-full overflow-hidden rounded-tl-[80px] sm:min-h-[380px] sm:rounded-tl-[200px] lg:min-h-[480px] lg:rounded-tl-[260px]">
                   <Image
                     src="/about/dubai-skyline.jpg"
                     alt="Dubai skyline with the Burj Khalifa at sunset"
@@ -1216,15 +1219,15 @@ export default function AboutPage() {
             />
           </svg>
 
-          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-7 py-14 text-center sm:px-10 sm:py-16 lg:py-20">
+          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 pt-10 pb-16 text-center sm:px-10 sm:py-16 lg:py-20">
             <Reveal>
-              <p className="text-[11px] font-semibold tracking-[0.22em] text-white/85 uppercase">
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-white/85 uppercase sm:text-[11px] sm:tracking-[0.22em]">
                 Let&apos;s Grow Together
               </p>
-              <h2 className="mt-3 font-display text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.04] font-semibold tracking-[-0.02em] text-white">
+              <h2 className="mt-2.5 font-display text-[1.75rem] leading-[1.04] font-semibold tracking-[-0.02em] text-white sm:mt-3 sm:text-[clamp(2.2rem,3.8vw,3.35rem)]">
                 Partner With Lifestyle Aesthetics
               </h2>
-              <p className="mx-auto mt-4 max-w-[42ch] text-[15px] leading-relaxed text-white/90 sm:text-base">
+              <p className="mx-auto mt-3 max-w-[36ch] text-[14px] leading-snug text-white/90 sm:mt-4 sm:max-w-[42ch] sm:text-base sm:leading-relaxed">
                 Discover how our brands, solutions and support can add value to
                 your clinic or business.
               </p>
@@ -1232,7 +1235,7 @@ export default function AboutPage() {
             <Reveal delay={160}>
               <Link
                 href="/contact"
-                className="mt-7 inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-primary-dark shadow-[0_10px_30px_rgba(120,10,60,0.18)] transition-all hover:bg-primary-light hover:shadow-[0_14px_36px_rgba(120,10,60,0.24)]"
+                className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-primary-dark shadow-[0_10px_30px_rgba(120,10,60,0.18)] transition-all hover:bg-primary-light hover:shadow-[0_14px_36px_rgba(120,10,60,0.24)] sm:mt-7 sm:px-6 sm:py-3 sm:text-[13.5px]"
               >
                 Get in Touch
                 <span aria-hidden="true">→</span>

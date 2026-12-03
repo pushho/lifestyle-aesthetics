@@ -44,33 +44,33 @@ export function Reviews() {
   return (
     <section
       id="reviews"
-      className="relative overflow-hidden bg-(--color-background-muted) py-16 sm:py-20 lg:py-16"
+      className="relative overflow-hidden bg-(--color-background-muted) py-10 sm:py-16 lg:py-16"
     >
       <div
         className="pointer-events-none absolute top-0 left-1/2 h-64 w-[min(90vw,640px)] -translate-x-1/2 rounded-full bg-primary/8 blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
+      <div className="relative mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
         <header className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">
             Partner Reviews
           </p>
-          <h2 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground">
+          <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.12] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.9rem,3.4vw,2.85rem)]">
             Trusted by Partners Across the Region
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-[14px] leading-relaxed text-secondary sm:mt-4 sm:text-base">
             Professional buyers choose Lifestyle Aesthetics for dependable
             brands, practical training, and support that continues after supply.
           </p>
         </header>
 
-        <ul className="mt-12 grid list-none gap-10 sm:mt-14 lg:grid-cols-3 lg:gap-8 xl:gap-12">
+        <ul className="mt-6 grid list-none gap-3 sm:mt-14 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 xl:gap-12">
           {reviews.map((review) => (
-            <li key={review.name} className="flex flex-col bg-white p-6 rounded-xl">
+            <li key={review.name} className="flex flex-col rounded-xl bg-white p-4 sm:p-6">
               <Stars />
               <blockquote className="mt-4 flex flex-1 flex-col">
-                <p className="font-display text-[clamp(1.25rem,1.6vw,1.45rem)] leading-[1.35] font-medium tracking-[-0.01em] text-foreground">
+                <p className="font-display text-[1.02rem] leading-snug font-medium tracking-[-0.01em] text-foreground sm:text-[clamp(1.25rem,1.6vw,1.45rem)] sm:leading-[1.35]">
                   “{review.quote}”
                 </p>
                 <footer className="mt-6 border-t border-border pt-5">

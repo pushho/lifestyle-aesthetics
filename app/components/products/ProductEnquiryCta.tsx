@@ -14,23 +14,23 @@ export function ProductEnquiryCta({ productName }: ProductEnquiryCtaProps) {
           className="pointer-events-none absolute -top-24 -left-16 h-72 w-72 rounded-full bg-white/18 blur-3xl"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-7 py-14 text-center sm:px-10 sm:py-16">
-          <p className="text-[11px] font-semibold tracking-[0.22em] text-white/85 uppercase">
+        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 pt-10 pb-16 text-center sm:px-10 sm:py-16">
+          <p className="text-[10px] font-semibold tracking-[0.18em] text-white/85 uppercase sm:text-[11px] sm:tracking-[0.22em]">
             Partner With Lifestyle Aesthetics
           </p>
-          <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-white">
+          <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:mt-3 sm:text-[clamp(1.9rem,3.4vw,2.85rem)]">
             {productName
               ? `Interested in ${productName}?`
               : "Need pricing or product details?"}
           </h2>
-          <p className="mt-4 max-w-[42ch] text-[15px] leading-relaxed text-white/90">
+          <p className="mt-3 max-w-[36ch] text-[14px] leading-snug text-white/90 sm:mt-4 sm:max-w-[42ch] sm:text-[15px] sm:leading-relaxed">
             Our Dubai team can share catalogue details, supply options,
             training, and after-sales support for injectables, peels, and
             devices.
           </p>
           <a
             href={`mailto:info@laesthetics.com?subject=${encodeURIComponent(subject)}`}
-            className="mt-7 inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-primary-dark transition-all hover:bg-primary-light"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-primary-dark transition-all hover:bg-primary-light sm:mt-7 sm:px-6 sm:py-3 sm:text-[13.5px]"
           >
             Request a Quote
             <span aria-hidden="true">→</span>

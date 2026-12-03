@@ -169,13 +169,13 @@ export function SolutionCard({
       <Link
         ref={cardRef}
         href={href}
-        className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#efe6ea] bg-white shadow-[0_10px_30px_rgba(41,37,43,0.06)] will-change-transform transition-[box-shadow] duration-300 ease-out group-hover:shadow-[0_16px_40px_rgba(184,11,105,0.12)]"
+        className="flex h-full flex-row overflow-hidden rounded-2xl border border-[#efe6ea] bg-white shadow-[0_10px_30px_rgba(41,37,43,0.06)] will-change-transform transition-[box-shadow] duration-300 ease-out group-hover:shadow-[0_16px_40px_rgba(184,11,105,0.12)] sm:flex-col"
         style={{
           transform: "translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)",
           transformStyle: "preserve-3d",
         }}
       >
-        <div className="relative aspect-[5/4] overflow-hidden bg-[#f7f3f4]">
+        <div className="relative w-[7.25rem] shrink-0 overflow-hidden bg-[#f7f3f4] sm:aspect-[5/4] sm:w-auto">
           <Image
             src={image.src}
             alt={image.alt}
@@ -191,16 +191,16 @@ export function SolutionCard({
           />
         </div>
 
-        <div className="relative flex flex-1 flex-col px-5 pt-1 pb-5">
-          <h3 className="text-[16px] leading-snug font-semibold text-foreground">
+        <div className="relative flex min-w-0 flex-1 flex-col px-3.5 py-3.5 sm:px-5 sm:pt-1 sm:pb-5">
+          <h3 className="text-[15px] leading-snug font-semibold text-foreground sm:text-[16px]">
             {title}
           </h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-secondary">
+          <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-snug text-secondary sm:mt-2 sm:line-clamp-none sm:text-[13px] sm:leading-relaxed">
             {description}
           </p>
 
           <span
-            className="mt-4 ml-auto flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white transition-colors group-hover:bg-primary-hover"
+            className="mt-auto ml-auto flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-colors group-hover:bg-primary-hover sm:mt-4 sm:h-9 sm:w-9"
             aria-hidden="true"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none">

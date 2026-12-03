@@ -285,7 +285,11 @@ export function HeroBrandTabs({ className = "" }: { className?: string }) {
         }
       }}
     >
-      <div role="group" aria-label="Featured device brands" className="flex items-end gap-5 sm:gap-7">
+      <div
+        role="group"
+        aria-label="Featured device brands"
+        className="flex max-w-full items-end gap-3 sm:gap-7"
+      >
         {BRANDS.map((brand, b) => {
           const current = b === index;
           return (
@@ -295,11 +299,11 @@ export function HeroBrandTabs({ className = "" }: { className?: string }) {
               aria-current={current ? "true" : undefined}
               aria-label={`Show ${brand.name} devices`}
               onClick={() => setIndex(b)}
-              className="group flex min-h-11 min-w-16 flex-col justify-end gap-2 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="group flex min-h-11 min-w-0 flex-col justify-end gap-2 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-w-16"
             >
               <span className="flex items-baseline gap-1.5">
                 <span
-                  className={`font-display text-[12px] font-semibold tabular-nums ${
+                  className={`font-display text-[11px] font-semibold tabular-nums sm:text-[12px] ${
                     current ? "text-primary" : "text-white/45 group-hover:text-white/70"
                   }`}
                   aria-hidden="true"
@@ -307,7 +311,7 @@ export function HeroBrandTabs({ className = "" }: { className?: string }) {
                   {String(b + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`text-[11px] font-semibold tracking-[0.18em] uppercase transition-colors ${
+                  className={`text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.18em] ${
                     current ? "text-white" : "text-white/55 group-hover:text-white/80"
                   }`}
                 >
@@ -335,7 +339,7 @@ export function HeroBrandTabs({ className = "" }: { className?: string }) {
             type="button"
             aria-label={playing ? "Pause slideshow" : "Play slideshow"}
             onClick={() => setPlaying((p) => !p)}
-            className="-ml-2 grid size-11 place-items-center rounded-full text-white/55 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="-ml-1 grid size-9 shrink-0 place-items-center rounded-full text-white/55 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:-ml-2 sm:size-11"
           >
             <svg viewBox="0 0 12 12" className="size-2.5" fill="currentColor" aria-hidden="true">
               {playing ? (
@@ -349,7 +353,7 @@ export function HeroBrandTabs({ className = "" }: { className?: string }) {
       </div>
 
       <p
-        className="mt-2.5 text-[12px] tracking-[0.04em] text-white/60"
+        className="mt-2.5 hidden pr-16 text-[12px] tracking-[0.04em] text-white/60 sm:block lg:pr-0"
         aria-live={autoplay ? "off" : "polite"}
       >
         <span className="sr-only">{active.name}: </span>

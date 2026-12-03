@@ -215,7 +215,7 @@ export function GoogleReviewsBadge() {
               emptyClassName="text-border"
             />
           </span>
-          <span className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-muted uppercase">
+          <span className="mt-1 hidden text-[10px] font-semibold tracking-[0.16em] text-muted uppercase min-[400px]:block">
             {total} Google reviews
           </span>
         </span>

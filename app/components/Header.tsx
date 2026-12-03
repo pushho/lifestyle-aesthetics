@@ -41,13 +41,14 @@ export function Header() {
   const pathname = usePathname();
   const [atTop, setAtTop] = useState(true);
   const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const brandsMenuId = useId();
   const servicesMenuId = useId();
   const brandsRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isHome = pathname === "/";
-  const overHero = isHome && atTop;
+  const overHero = isHome && atTop && !menuOpen;
 
   useEffect(() => {
     const onScroll = () => setAtTop(window.scrollY < 12);
@@ -58,7 +59,32 @@ export function Header() {
 
   useEffect(() => {
     setOpenDropdown(null);
+    setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => {
+      if (media.matches) setMenuOpen(false);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!openDropdown) return;
@@ -101,21 +127,23 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 h-18 w-full border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ${
-        atTop
-          ? "border-transparent bg-transparent"
-          : "border-border/70 bg-(--color-background-white)/90 shadow-[0_1px_0_rgba(41,37,43,0.04)] backdrop-blur-md"
-      } ${isHome ? "-mb-18" : ""}`}
+      className={`sticky top-0 z-[60] h-16 w-full border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 xl:h-18 ${
+        menuOpen
+          ? "border-border/70 bg-(--color-background-white) shadow-[0_1px_0_rgba(41,37,43,0.04)]"
+          : atTop
+            ? "border-transparent bg-transparent"
+            : "border-border/70 bg-(--color-background-white)/95 shadow-[0_1px_0_rgba(41,37,43,0.04)] backdrop-blur-md"
+      } ${isHome && !menuOpen ? "-mb-16 xl:-mb-18" : ""}`}
     >
-      <div className="mx-auto flex h-full max-w-430 items-center justify-between gap-4 px-5 lg:px-8 xl:px-10">
-        <Link href="/" aria-label="Lifestyle Aesthetics home">
+      <div className="mx-auto flex h-full max-w-430 items-center justify-between gap-3 px-4 sm:px-5 lg:px-8 xl:px-10">
+        <Link href="/" aria-label="Lifestyle Aesthetics home" className="shrink-0">
           <Image
             src="/lsa-logo.png"
             alt="Lifestyle Aesthetics"
-            width={1000}
-            height={1000}
+            width={488}
+            height={305}
             loading="eager"
-            className="h-20 w-auto"
+            className="h-12 w-auto sm:h-14 xl:h-20"
           />
         </Link>
         <nav
@@ -302,26 +330,167 @@ export function Header() {
           })}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:ml-4">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3 xl:ml-4">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-4 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-(--color-button-primary-hover) sm:px-5"
+            className="inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-3.5 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-(--color-button-primary-hover) sm:px-5"
           >
-            Request a Quote
+            <span className="sm:hidden">Quote</span>
+            <span className="hidden sm:inline">Request a Quote</span>
             <span aria-hidden="true">→</span>
           </Link>
+          <button
+            type="button"
+            className={`grid size-11 place-items-center rounded-full xl:hidden ${
+              overHero ? "bg-black/40 text-white backdrop-blur-sm" : "text-foreground"
+            }`}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
         </div>
       </div>
+      {menuOpen ? <MobileNav pathname={pathname} onNavigate={() => setMenuOpen(false)} /> : null}
     </header>
   );
 }
 
-function Chevron({ open }: { open: boolean }) {
+function MobileNav({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const [expanded, setExpanded] = useState<DropdownKey | null>(null);
+  const linkClass =
+    "block rounded-lg px-2 py-2.5 text-[15px] font-medium text-secondary transition-colors hover:bg-primary-light hover:text-primary";
+
+  return (
+    <div
+      id="mobile-nav"
+      className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain border-t border-border/70 bg-(--color-background-white) xl:hidden"
+    >
+      <nav aria-label="Mobile" className="mx-auto flex w-full max-w-lg flex-col px-4 pt-1 pb-28">
+        {navItems.map((item) => {
+          const active = isNavActive(pathname, item.href);
+
+          if ("dropdown" in item && item.dropdown) {
+            const key = item.dropdown;
+            const open = expanded === key;
+            return (
+              <div key={item.label} className="border-b border-border/80">
+                <button
+                  type="button"
+                  className={`flex w-full items-center justify-between py-4 text-left text-[16px] font-semibold ${
+                    active ? "text-primary" : "text-foreground"
+                  }`}
+                  aria-expanded={open}
+                  onClick={() => setExpanded(open ? null : key)}
+                >
+                  {item.label}
+                  <Chevron open={open} className="size-3.5" />
+                </button>
+                {open ? (
+                  <ul className="flex flex-col pb-3">
+                    {key === "brands" ? (
+                      <>
+                        <li>
+                          <Link href="/products" className={linkClass} onClick={onNavigate}>
+                            All products
+                          </Link>
+                        </li>
+                        {skinCareBrands.map((brand) => (
+                          <li key={brand.href}>
+                            <Link href={brand.href} className={linkClass} onClick={onNavigate}>
+                              {brand.name}
+                            </Link>
+                          </li>
+                        ))}
+                        {BRANDS.map((brand) => (
+                          <li key={brand.slug}>
+                            <Link
+                              href={`/products?brand=${brand.slug}#catalogue`}
+                              className={linkClass}
+                              onClick={onNavigate}
+                            >
+                              {brand.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </>
+                    ) : (
+                      services.map((service) => (
+                        <li key={service.slug}>
+                          <Link
+                            href={`/services/${service.slug}`}
+                            className={linkClass}
+                            onClick={onNavigate}
+                          >
+                            {service.name}
+                          </Link>
+                        </li>
+                      ))
+                    )}
+                  </ul>
+                ) : null}
+              </div>
+            );
+          }
+
+          return (
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={onNavigate}
+              className={`border-b border-border/80 py-4 text-[16px] font-semibold ${
+                active ? "text-primary" : "text-foreground"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
+      <path
+        d="M4 7h16M4 12h16M4 17h16"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
+      <path
+        d="M6 6l12 12M18 6 6 18"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function Chevron({ open, className = "size-2.5" }: { open: boolean; className?: string }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 12 12"
-      className={`size-2.5 transition-transform duration-200 ${
+      className={`${className} transition-transform duration-200 ${
         open ? "rotate-180" : ""
       }`}
       fill="none"

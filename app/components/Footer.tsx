@@ -85,7 +85,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-(--color-background-white)">
-      <div className="mx-auto max-w-430 px-6 py-12 sm:px-10 sm:py-14 xl:px-16">
+      <div className="mx-auto max-w-430 px-5 pt-12 pb-24 sm:px-10 sm:py-14 xl:px-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_repeat(3,minmax(0,0.8fr))_minmax(0,0.85fr)] lg:gap-8">
           <div className="max-w-xs">
             <Logo />

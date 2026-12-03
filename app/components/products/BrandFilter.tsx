@@ -18,7 +18,7 @@ export function BrandFilter({ active = "all", query }: BrandFilterProps) {
   return (
     <nav
       aria-label="Product brands"
-      className="flex flex-wrap items-center gap-2"
+      className="-mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
     >
       {filters.map((filter) => {
         const search = new URLSearchParams();
@@ -33,7 +33,7 @@ export function BrandFilter({ active = "all", query }: BrandFilterProps) {
             key={filter.id}
             href={href}
             scroll={false}
-            className={`rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all ${
+            className={`shrink-0 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-all sm:px-5 sm:py-2.5 sm:text-[13px] ${
               isActive
                 ? "bg-(--color-button-primary) text-white shadow-xs"
                 : "border border-border bg-(--color-background-white) text-secondary hover:border-primary/50 hover:text-primary"

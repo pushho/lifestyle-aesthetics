@@ -43,7 +43,7 @@ export function ProductSearch({ initialQuery = "" }: ProductSearchProps) {
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+        className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted sm:left-4"
       >
         <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
         <path
@@ -59,7 +59,7 @@ export function ProductSearch({ initialQuery = "" }: ProductSearchProps) {
         onChange={(e) => updateQuery(e.target.value)}
         placeholder="Search products or brands..."
         aria-label="Search products or brands"
-        className="w-full rounded-full border border-border bg-(--color-background-white) py-2.5 pr-9 pl-10 text-[13.5px] text-foreground placeholder:text-muted transition-colors focus:border-primary focus:outline-none"
+        className="w-full rounded-full border border-border bg-(--color-background-white) py-2 pr-9 pl-9 text-[13px] text-foreground placeholder:text-muted transition-colors focus:border-primary focus:outline-none sm:py-2.5 sm:pl-10 sm:text-[13.5px]"
       />
       {value ? (
         <button
