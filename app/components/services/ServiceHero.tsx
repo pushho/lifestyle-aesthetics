@@ -122,9 +122,9 @@ export function ServiceHero({
     "translate3d(calc(var(--px, 0) * 9px), calc(var(--py, 0) * 7px), 30px)",
   ];
   const chipPositions = [
-    "top-[16%] -left-4 -rotate-3 sm:-left-8",
-    "bottom-[30%] -right-3 rotate-2 sm:-right-7",
-    "-bottom-5 left-12 -rotate-2",
+    "top-4 left-3 -rotate-3 sm:top-[16%] sm:-left-8",
+    "right-3 bottom-[22%] rotate-2 sm:bottom-[30%] sm:-right-7",
+    "bottom-3 left-4 -rotate-2 sm:-bottom-5 sm:left-12",
   ];
 
   const marquee = [...service.keywords, ...service.keywords];
@@ -133,7 +133,7 @@ export function ServiceHero({
     <section
       ref={sectionRef}
       onPointerMove={onSectionMove}
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#fff5fa_0%,#fffcfd_72%)] pt-12 sm:pt-16"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#fff5fa_0%,#fffcfd_72%)] pt-6 sm:pt-16"
       style={{ "--svc-accent": service.accent } as CSSProperties}
     >
       {/* Static brand ambience */}
@@ -146,8 +146,8 @@ export function ServiceHero({
         className="animate-blob-drift pointer-events-none absolute top-1/3 -left-24 h-56 w-72 rounded-full bg-[#ffb3d9]/25 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
-        <nav aria-label="Breadcrumb" className="text-[13px] text-secondary">
+      <div className="relative mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-secondary sm:text-[13px]">
           <ol className="flex list-none flex-wrap items-center gap-2">
             <li>
               <Link href="/" className="transition-colors hover:text-primary">
@@ -161,10 +161,10 @@ export function ServiceHero({
           </ol>
         </nav>
 
-        <div className="mt-8 grid items-center gap-14 pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 lg:pb-20">
+        <div className="mt-5 grid items-center gap-7 pb-8 sm:mt-8 sm:gap-14 sm:pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 lg:pb-20">
           {/* Copy */}
           <div className="max-w-2xl">
-            <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] text-(--svc-accent) uppercase">
+            <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-(--svc-accent) uppercase sm:text-[11px] sm:tracking-[0.24em]">
               Our Services · {service.index}
               <span
                 aria-hidden="true"
@@ -172,7 +172,7 @@ export function ServiceHero({
               />
             </p>
 
-            <h1 className="mt-4 font-display text-[clamp(2.6rem,5.4vw,4.3rem)] leading-[1.03] font-semibold tracking-[-0.02em] text-foreground">
+            <h1 className="mt-2.5 font-display text-[1.7rem] leading-[1.08] font-semibold tracking-[-0.02em] text-foreground sm:mt-4 sm:text-[clamp(2.6rem,5.4vw,4.3rem)] sm:leading-[1.03]">
               {service.titleLead}
               <br />
               <span
@@ -186,26 +186,26 @@ export function ServiceHero({
               </span>
             </h1>
 
-            <p className="mt-5 text-[16px] leading-relaxed font-medium text-foreground/80 sm:text-[17px]">
+            <p className="mt-3 text-[14px] leading-snug font-medium text-foreground/80 sm:mt-5 sm:text-[17px] sm:leading-relaxed">
               {service.tagline}
             </p>
-            <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-secondary">
+            <p className="mt-2.5 max-w-xl text-[13.5px] leading-snug text-secondary sm:mt-3 sm:text-[14.5px] sm:leading-relaxed">
               {service.description}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
               <a
                 href={getWhatsAppHref()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-6 py-3 text-[13.5px] font-semibold text-white transition-all hover:bg-(--color-button-primary-hover) hover:shadow-(--shadow-hover)"
+                className="inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-4 py-2.5 text-[13px] font-semibold text-white transition-all hover:bg-(--color-button-primary-hover) hover:shadow-(--shadow-hover) sm:px-6 sm:py-3 sm:text-[13.5px]"
               >
                 Chat on WhatsApp
                 <span aria-hidden="true">↗</span>
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border-accent bg-white/70 px-6 py-3 text-[13.5px] font-semibold text-foreground backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary-light"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-accent bg-white/70 px-4 py-2.5 text-[13px] font-semibold text-foreground backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary-light sm:px-6 sm:py-3 sm:text-[13.5px]"
               >
                 Talk to our team
                 <span aria-hidden="true">→</span>
@@ -213,7 +213,7 @@ export function ServiceHero({
             </div>
 
             {/* Numbered service tabs */}
-            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-border/70 pt-6">
+            <div className="-mx-5 mt-6 flex gap-5 overflow-x-auto border-t border-border/70 px-5 pt-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:flex-wrap sm:gap-x-6 sm:gap-y-3 sm:overflow-visible sm:px-0 sm:pt-6 sm:pb-0 [&::-webkit-scrollbar]:hidden">
               {all.map((item) => {
                 const active = item.slug === service.slug;
                 return (
@@ -221,7 +221,7 @@ export function ServiceHero({
                     key={item.slug}
                     href={`/services/${item.slug}`}
                     aria-current={active ? "page" : undefined}
-                    className="group relative pb-1.5"
+                    className="group relative shrink-0 pb-1.5"
                   >
                     <span
                       className={`text-[12.5px] font-semibold tracking-wide transition-colors ${
@@ -265,8 +265,8 @@ export function ServiceHero({
               onPointerLeave={onCardLeave}
               className="relative w-full will-change-transform [transform-style:preserve-3d]"
             >
-              <div className="rounded-t-[10rem] rounded-b-[2rem] border border-primary/15 bg-white/70 p-3 shadow-(--shadow-card) backdrop-blur-sm sm:p-3.5">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[9.25rem] rounded-b-[1.5rem]">
+              <div className="rounded-t-[5.5rem] rounded-b-[1.25rem] border border-primary/15 bg-white/70 p-2 shadow-(--shadow-card) backdrop-blur-sm sm:rounded-t-[10rem] sm:rounded-b-[2rem] sm:p-3.5">
+                <div className="relative aspect-[5/4] overflow-hidden rounded-t-[4.75rem] rounded-b-[1rem] sm:aspect-[4/5] sm:rounded-t-[9.25rem] sm:rounded-b-[1.5rem]">
                   <Image
                     src={service.image.src}
                     alt={service.image.alt}
@@ -282,7 +282,7 @@ export function ServiceHero({
               {service.heroChips.map((chip, i) => (
                 <span
                   key={chip}
-                  className={`absolute z-10 flex items-center gap-2 rounded-full border border-(--color-border-accent) bg-white/95 px-4 py-2 text-[12px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm ${chipPositions[i]}`}
+                  className={`absolute z-10 flex items-center gap-1.5 rounded-full border border-(--color-border-accent) bg-white/95 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-foreground shadow-(--shadow-card) backdrop-blur-sm sm:gap-2 sm:px-4 sm:py-2 sm:text-[12px] ${chipPositions[i]}`}
                   style={{ transform: chipTransforms[i] }}
                 >
                   <span
@@ -297,7 +297,7 @@ export function ServiceHero({
               {/* Rotating circular-text badge */}
               <div
                 aria-hidden="true"
-                className="absolute -top-3 -right-2 z-10 h-24 w-24 sm:-right-5 sm:h-28 sm:w-28"
+                className="absolute -top-2 right-2 z-10 h-16 w-16 sm:-top-3 sm:-right-5 sm:h-28 sm:w-28"
                 style={{
                   transform:
                     "translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 60px)",
@@ -341,18 +341,18 @@ export function ServiceHero({
       </div>
 
       {/* Keyword marquee */}
-      <div className="relative border-y border-border/70 bg-white/60 py-3.5 backdrop-blur-sm">
-        <div className="flex w-max animate-marquee items-center gap-8 pr-8">
+      <div className="relative border-y border-border/70 bg-white/60 py-2.5 backdrop-blur-sm sm:py-3.5">
+        <div className="flex w-max animate-marquee items-center gap-6 pr-6 sm:gap-8 sm:pr-8">
           {[0, 1].map((half) => (
             <div
               key={half}
               aria-hidden={half === 1}
-              className="flex items-center gap-8"
+              className="flex items-center gap-6 sm:gap-8"
             >
               {marquee.map((keyword, i) => (
                 <span
                   key={`${half}-${i}`}
-                  className="flex items-center gap-8 text-[13px] font-semibold tracking-[0.14em] whitespace-nowrap uppercase"
+                  className="flex items-center gap-6 text-[12px] font-semibold tracking-[0.12em] whitespace-nowrap uppercase sm:gap-8 sm:text-[13px] sm:tracking-[0.14em]"
                 >
                   <span
                     className={

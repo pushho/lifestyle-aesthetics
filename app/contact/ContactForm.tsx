@@ -45,7 +45,7 @@ const emptyValues: FormValues = {
 };
 
 const fieldClass =
-  "w-full rounded-xl border bg-white px-3.5 py-3 text-[14.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted/70 focus:ring-3";
+  "w-full rounded-lg border bg-white px-3 py-2.5 text-[14px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted/70 focus:ring-3 sm:rounded-xl sm:px-3.5 sm:py-3 sm:text-[14.5px]";
 
 function inputClass(invalid: boolean, className = "mt-1.5") {
   return `${className} ${fieldClass} ${
@@ -157,7 +157,7 @@ export function ContactForm() {
     const firstName = greetingName(values.name);
 
     return (
-      <div className="flex min-h-[28rem] flex-col items-start justify-center rounded-3xl border border-border bg-white px-6 py-10 shadow-(--shadow-card) sm:px-10">
+      <div className="flex min-w-0 flex-col items-start justify-center rounded-2xl border border-border bg-white px-4 py-8 shadow-(--shadow-card) sm:min-h-[28rem] sm:rounded-3xl sm:px-10 sm:py-10">
         <span className="flex size-12 items-center justify-center rounded-2xl bg-(--color-primary-light) text-primary">
           <svg
             width="22"
@@ -173,17 +173,17 @@ export function ContactForm() {
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </span>
-        <h2 className="mt-5 font-display text-[clamp(1.9rem,3vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-foreground">
+        <h2 className="mt-4 font-display text-[1.55rem] leading-[1.08] font-semibold tracking-[-0.02em] text-foreground sm:mt-5 sm:text-[clamp(1.9rem,3vw,2.5rem)]">
           Thank you, {firstName}.
         </h2>
-        <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-secondary">
+        <p className="mt-2.5 max-w-md text-[14px] leading-snug text-secondary sm:mt-3 sm:text-[14.5px] sm:leading-relaxed">
           Your enquiry is ready for {CONTACT.email}. If your email app did not
           open, use the button below to send it to the Dubai team.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-(--color-button-primary-hover)"
+            className="inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-(--color-button-primary-hover) sm:px-5 sm:py-3 sm:text-[13.5px]"
           >
             Open email
             <span aria-hidden="true">→</span>
@@ -195,7 +195,7 @@ export function ContactForm() {
               setValues(emptyValues);
               setErrors({});
             }}
-            className="rounded-full px-4 py-3 text-[13.5px] font-semibold text-secondary transition-colors hover:text-primary"
+            className="rounded-full px-3 py-2.5 text-[13px] font-semibold text-secondary transition-colors hover:text-primary sm:px-4 sm:py-3 sm:text-[13.5px]"
           >
             Start another enquiry
           </button>
@@ -208,20 +208,20 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-border bg-white px-5 py-6 shadow-(--shadow-card) sm:px-8 sm:py-8 lg:px-9 lg:py-9"
+      className="min-w-0 rounded-2xl border border-border bg-white px-4 py-5 shadow-(--shadow-card) sm:rounded-3xl sm:px-8 sm:py-8 lg:px-9 lg:py-9"
     >
-      <p className="text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">
+      <p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase sm:text-[11px] sm:tracking-[0.22em]">
         Enquiry
       </p>
-      <h2 className="mt-2 font-display text-[clamp(1.85rem,2.6vw,2.35rem)] leading-tight font-semibold tracking-[-0.02em] text-foreground">
+      <h2 className="mt-2 font-display text-[1.45rem] leading-tight font-semibold tracking-[-0.02em] text-foreground sm:text-[clamp(1.85rem,2.6vw,2.35rem)]">
         Tell us about your clinic
       </h2>
-      <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-secondary">
+      <p className="mt-2 max-w-lg text-[13.5px] leading-snug text-secondary sm:text-[14px] sm:leading-relaxed">
         Share a few details and we will reply from {CONTACT.email}. Sending
         opens your email app with the message ready to go.
       </p>
 
-      <div className="mt-7 grid gap-4 sm:grid-cols-2 sm:gap-5">
+      <div className="mt-5 grid gap-3.5 sm:mt-7 sm:grid-cols-2 sm:gap-5">
         <div>
           <label
             htmlFor={`${formId}-name`}
@@ -365,18 +365,18 @@ export function ContactForm() {
         tabIndex={-1}
         aria-invalid={Boolean(errors.interest)}
         aria-describedby={errors.interest ? `${formId}-interest-error` : undefined}
-        className="mt-5 outline-none"
+        className="mt-5 min-w-0 outline-none"
       >
         <legend className="text-[13px] font-semibold text-foreground">
           I&apos;m interested in
         </legend>
-        <div className="mt-2.5 flex flex-wrap gap-2">
+        <div className="mt-2.5 flex max-w-full gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
           {interests.map((interest) => {
             const selected = values.interest === interest;
             return (
               <label
                 key={interest}
-                className={`cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40 ${
+                className={`shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40 sm:px-3.5 sm:py-2 sm:text-[13px] ${
                   selected
                     ? "border-primary bg-(--color-button-primary) text-white"
                     : "border-border bg-white text-secondary hover:border-border-accent hover:text-foreground"
@@ -411,22 +411,22 @@ export function ContactForm() {
         <textarea
           id={`${formId}-message`}
           name="message"
-          rows={5}
+          rows={4}
           maxLength={1000}
           value={values.message}
           onChange={(event) => update("message", event.target.value)}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `${formId}-message-error` : undefined}
-          className={`${inputClass(Boolean(errors.message))} resize-y leading-relaxed`}
+          className={`${inputClass(Boolean(errors.message))} resize-y leading-snug sm:min-h-36 sm:leading-relaxed`}
           placeholder="Tell us about the treatments, brands, or support you are looking for."
         />
         <FieldError id={`${formId}-message-error`} message={errors.message} />
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-(--color-button-primary) px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-(--color-button-primary-hover)"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-(--color-button-primary) px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-(--color-button-primary-hover) sm:px-6 sm:py-3 sm:text-[13.5px]"
         >
           Send enquiry
           <span aria-hidden="true">→</span>

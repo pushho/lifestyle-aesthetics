@@ -90,7 +90,7 @@ export default function ProductsPage() {
             />
             {/* Soft left fade to blend seamlessly into the copy column */}
             <div
-              className="pointer-events-none absolute inset-0 bg-linear-to-t from-(--color-background-soft) via-[--color-background-soft]/25 to-transparent lg:bg-linear-to-r lg:from-(--color-background) lg:via-[--color-background-soft] lg:to-transparent"
+              className="pointer-events-none absolute inset-0 bg-linear-to-b from-(--color-background-soft) via-[--color-background-soft]/25 to-transparent lg:bg-linear-to-r lg:from-(--color-background) lg:via-[--color-background-soft] lg:to-transparent"
               aria-hidden="true"
             />
           </div>

@@ -38,27 +38,27 @@ export function ProcessSteps({ service }: { service: Service }) {
 
   return (
     <section
-      className="border-y border-border bg-(--color-background-white) py-16 sm:py-20"
+      className="border-y border-border bg-(--color-background-white) py-10 sm:py-16 lg:py-20"
       style={{ "--svc-accent": service.accent } as CSSProperties}
     >
-      <div className="mx-auto grid max-w-430 gap-12 px-6 sm:px-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 xl:px-16">
+      <div className="mx-auto grid max-w-430 gap-7 px-5 sm:gap-12 sm:px-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 xl:px-16">
         {/* Sticky intro + progress */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal>
-            <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-(--svc-accent) uppercase">
+            <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-(--svc-accent) uppercase sm:text-[11px] sm:tracking-[0.22em]">
               The Journey
               <span
                 aria-hidden="true"
                 className="hidden h-px w-12 bg-(--svc-accent)/50 sm:block"
               />
             </p>
-            <h2 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground">
+            <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.9rem,3.2vw,2.9rem)]">
               How it works,{" "}
               <span className="font-medium italic text-(--svc-accent)">
                 step by step.
               </span>
             </h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-secondary">
+            <p className="mt-3 max-w-md text-[14px] leading-snug text-secondary sm:mt-4 sm:text-[15px] sm:leading-relaxed">
               {service.processIntro}
             </p>
 
@@ -90,11 +90,11 @@ export function ProcessSteps({ service }: { service: Service }) {
           {/* Track */}
           <span
             aria-hidden="true"
-            className="absolute top-8 bottom-8 left-6.75 w-px bg-border"
+            className="absolute top-6 bottom-6 left-5 w-px bg-border sm:top-8 sm:bottom-8 sm:left-6.75"
           />
           <span
             aria-hidden="true"
-            className="absolute top-8 left-6.75 w-px origin-top transition-transform duration-500 ease-out"
+            className="absolute top-6 left-5 w-px origin-top transition-transform duration-500 ease-out sm:top-8 sm:left-6.75"
             style={{
               height: "calc(100% - 4rem)",
               transform: `scaleY(${(active + 1) / steps.length})`,
@@ -112,10 +112,10 @@ export function ProcessSteps({ service }: { service: Service }) {
                 ref={(el) => {
                   itemRefs.current[i] = el;
                 }}
-                className="relative flex gap-6 py-7 first:pt-2 last:pb-2 sm:gap-8"
+                className="relative flex gap-4 py-4 first:pt-1 last:pb-1 sm:gap-8 sm:py-7 sm:first:pt-2 sm:last:pb-2"
               >
                 <span
-                  className={`relative z-10 grid h-13.5 w-13.5 shrink-0 place-items-center rounded-full border font-display text-[15px] font-semibold transition-all duration-400 ${
+                  className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border font-display text-[13px] font-semibold transition-all duration-400 sm:h-13.5 sm:w-13.5 sm:text-[15px] ${
                     isActive
                       ? "scale-105 border-transparent text-white shadow-(--shadow-hover)"
                       : isDone
@@ -132,7 +132,7 @@ export function ProcessSteps({ service }: { service: Service }) {
                 </span>
 
                 <div
-                  className={`flex-1 rounded-2xl border p-5 transition-all duration-400 sm:p-6 ${
+                  className={`flex-1 rounded-xl border p-3.5 transition-all duration-400 sm:rounded-2xl sm:p-6 ${
                     isActive
                       ? "border-transparent bg-white shadow-(--shadow-card)"
                       : "border-border/70 bg-transparent opacity-70"
@@ -146,10 +146,10 @@ export function ProcessSteps({ service }: { service: Service }) {
                       : undefined
                   }
                 >
-                  <h3 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-foreground">
+                  <h3 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-foreground sm:text-[19px]">
                     {step.title}
                   </h3>
-                  <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-secondary">
+                  <p className="mt-1.5 max-w-lg text-[13px] leading-snug text-secondary sm:mt-2 sm:text-[14px] sm:leading-relaxed">
                     {step.description}
                   </p>
                 </div>

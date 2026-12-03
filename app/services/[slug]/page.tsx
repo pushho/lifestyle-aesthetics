@@ -29,7 +29,7 @@ export async function generateMetadata({
 
 function ServiceFallback() {
   return (
-    <div className="mx-auto max-w-430 px-6 py-16 sm:px-10 xl:px-16">
+    <div className="mx-auto max-w-430 px-5 py-10 sm:px-10 sm:py-16 xl:px-16">
       <div className="h-8 w-48 animate-pulse rounded bg-border/70" />
       <div className="mt-6 h-16 w-96 max-w-full animate-pulse rounded bg-border/70" />
       <div className="mt-10 grid gap-8 lg:grid-cols-2">

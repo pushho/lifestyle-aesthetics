@@ -73,7 +73,7 @@ export default function CareersPage() {
             </div>
             {/* Soft left fade into the copy column */}
             <div
-              className="pointer-events-none absolute inset-0 bg-linear-to-t from-(--color-background) via-transparent to-transparent lg:bg-linear-to-r lg:from-(--color-background) lg:via-(--color-background)/55 lg:to-transparent"
+              className="pointer-events-none absolute inset-0 bg-linear-to-b from-(--color-background) via-transparent to-transparent lg:bg-linear-to-r lg:from-(--color-background) lg:via-(--color-background)/55 lg:to-transparent"
               aria-hidden="true"
             />
           </div>

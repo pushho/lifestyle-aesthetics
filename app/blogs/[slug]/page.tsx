@@ -29,7 +29,7 @@ export async function generateMetadata({
 
 function ArticleFallback() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 sm:px-10">
+    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-10 sm:py-16">
       <div className="h-4 w-32 animate-pulse rounded bg-border/70" />
       <div className="mt-6 h-12 w-full max-w-lg animate-pulse rounded bg-border/70" />
       <div className="mt-8 aspect-[16/8] animate-pulse rounded-[1.5rem] bg-border/50" />

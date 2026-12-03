@@ -15,33 +15,33 @@ export function ServiceFaq({ service }: { service: Service }) {
 
   return (
     <section
-      className="bg-[linear-gradient(180deg,#ffffff_0%,#fff5fa_52%,#ffffff_100%)] py-16 sm:py-20"
+      className="bg-[linear-gradient(180deg,#ffffff_0%,#fff5fa_52%,#ffffff_100%)] py-10 sm:py-16 lg:py-20"
       style={{ "--svc-accent": service.accent } as CSSProperties}
     >
-      <div className="mx-auto grid max-w-430 gap-12 px-6 sm:px-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 xl:px-16">
+      <div className="mx-auto grid max-w-430 gap-7 px-5 sm:gap-12 sm:px-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 xl:px-16">
         <Reveal>
           <div className="lg:sticky lg:top-28">
-            <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-(--svc-accent) uppercase">
+            <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-(--svc-accent) uppercase sm:text-[11px] sm:tracking-[0.22em]">
               FAQ
               <span
                 aria-hidden="true"
                 className="hidden h-px w-12 bg-(--svc-accent)/50 sm:block"
               />
             </p>
-            <h2 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground">
+            <h2 className="mt-2.5 font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground sm:mt-4 sm:text-[clamp(1.9rem,3.2vw,2.9rem)]">
               Questions,{" "}
               <span className="font-medium italic text-(--svc-accent)">
                 answered.
               </span>
             </h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-secondary">
+            <p className="mt-3 max-w-md text-[14px] leading-snug text-secondary sm:mt-4 sm:text-[15px] sm:leading-relaxed">
               The essentials about our {service.name.toLowerCase()} offering.
               For anything more specific to your clinic, we&apos;re one message
               away.
             </p>
 
-            <div className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-(--shadow-card)">
-              <p className="text-[15px] font-semibold text-foreground">
+            <div className="mt-5 rounded-xl border border-border bg-white p-4 shadow-(--shadow-card) sm:mt-8 sm:rounded-2xl sm:p-6">
+              <p className="text-[14px] font-semibold text-foreground sm:text-[15px]">
                 Still have questions?
               </p>
               <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">
@@ -52,7 +52,7 @@ export function ServiceFaq({ service }: { service: Service }) {
                 href={getWhatsAppHref()}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-(--color-button-primary-hover)"
+                className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-(--color-button-primary) px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-(--color-button-primary-hover) sm:mt-4 sm:px-5"
               >
                 Ask on WhatsApp
                 <span aria-hidden="true">↗</span>
@@ -71,10 +71,10 @@ export function ServiceFaq({ service }: { service: Service }) {
                     type="button"
                     onClick={() => setOpenIndex(open ? -1 : i)}
                     aria-expanded={open}
-                    className="group flex w-full items-center justify-between gap-4 py-5 text-left"
+                    className="group flex w-full items-center justify-between gap-3 py-3.5 text-left sm:gap-4 sm:py-5"
                   >
                     <span
-                      className={`text-[15.5px] font-semibold transition-colors ${
+                      className={`text-[14.5px] font-semibold transition-colors sm:text-[15.5px] ${
                         open
                           ? "text-foreground"
                           : "text-foreground/80 group-hover:text-foreground"
@@ -100,7 +100,7 @@ export function ServiceFaq({ service }: { service: Service }) {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="max-w-2xl pr-10 pb-6 text-[14px] leading-relaxed text-secondary">
+                      <p className="max-w-2xl pr-8 pb-4 text-[13.5px] leading-snug text-secondary sm:pr-10 sm:pb-6 sm:text-[14px] sm:leading-relaxed">
                         {faq.answer}
                       </p>
                     </div>

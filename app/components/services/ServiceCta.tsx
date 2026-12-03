@@ -11,12 +11,12 @@ import { Reveal } from "../Reveal";
 export function ServiceCta({ service }: { service: Service }) {
   return (
     <section
-      className="bg-(--color-background) py-14 sm:py-18"
+      className="bg-(--color-background) py-10 sm:py-16 lg:py-18"
       style={{ "--svc-accent": service.accent } as CSSProperties}
     >
-      <div className="mx-auto max-w-430 px-6 sm:px-10 xl:px-16">
+      <div className="mx-auto max-w-430 px-5 sm:px-10 xl:px-16">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-(--color-surface-dark) px-7 py-14 text-center sm:px-12 sm:py-16 lg:py-20">
+          <div className="relative overflow-hidden rounded-[1.5rem] bg-(--color-surface-dark) px-5 pt-10 pb-14 text-center sm:rounded-[2.5rem] sm:px-12 sm:py-16 lg:py-20">
             {/* Accent glows */}
             <div
               aria-hidden="true"
@@ -36,41 +36,41 @@ export function ServiceCta({ service }: { service: Service }) {
             />
 
             <div className="relative">
-              <p className="text-[11px] font-semibold tracking-[0.24em] text-white/55 uppercase">
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-white/55 uppercase sm:text-[11px] sm:tracking-[0.24em]">
                 {service.name} · Lifestyle Aesthetics
               </p>
-              <h2 className="mx-auto mt-4 max-w-2xl font-display text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-white">
+              <h2 className="mx-auto mt-2.5 max-w-2xl font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.015em] text-white sm:mt-4 sm:text-[clamp(1.9rem,3.6vw,3.1rem)]">
                 Ready to put{" "}
                 <span className="font-medium italic text-[#ff8ecd]">
                   {service.name.toLowerCase()}
                 </span>{" "}
                 to work for your clinic?
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-white/65">
+              <p className="mx-auto mt-3 max-w-[36ch] text-[14px] leading-snug text-white/65 sm:mt-4 sm:max-w-xl sm:text-[14.5px] sm:leading-relaxed">
                 Tell us about your practice and goals - we&apos;ll map the
                 right mix of products, training, and support around them.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
                 <a
                   href={getWhatsAppHref()}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-foreground transition-all hover:bg-primary-light"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-foreground transition-all hover:bg-primary-light sm:px-6 sm:py-3 sm:text-[13.5px]"
                 >
                   Chat on WhatsApp
                   <span aria-hidden="true">↗</span>
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/10 sm:px-6 sm:py-3 sm:text-[13.5px]"
                 >
                   Contact our team
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
 
-              <p className="mt-6 text-[12.5px] text-white/45">
+              <p className="mt-4 text-[12px] text-white/45 sm:mt-6 sm:text-[12.5px]">
                 Prefer to talk? Call us at{" "}
                 <a
                   href={`tel:${CONTACT.phoneTel}`}

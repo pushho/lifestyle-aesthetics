@@ -127,7 +127,9 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-[60] h-16 w-full border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 xl:h-18 ${
+      className={`top-0 z-[60] h-16 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 xl:h-18 ${
+        menuOpen ? "fixed inset-x-0" : "sticky"
+      } ${
         menuOpen
           ? "border-border/70 bg-(--color-background-white) shadow-[0_1px_0_rgba(41,37,43,0.04)]"
           : atTop

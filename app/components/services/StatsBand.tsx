@@ -73,14 +73,14 @@ export function StatsBand({ service }: { service: Service }) {
     >
       <div
         ref={ref}
-        className="mx-auto grid max-w-430 grid-cols-1 gap-y-8 px-6 py-12 sm:grid-cols-2 sm:px-10 sm:py-14 lg:grid-cols-4 lg:gap-y-0 xl:px-16"
+        className="mx-auto grid max-w-430 grid-cols-2 gap-x-4 gap-y-5 px-5 py-8 sm:gap-y-8 sm:px-10 sm:py-14 lg:grid-cols-4 lg:gap-y-0 xl:px-16"
       >
         {service.stats.map((stat, i) => (
           <div
             key={stat.label}
             className="group relative lg:border-l lg:border-border lg:px-8 lg:first:border-l-0 lg:first:pl-0"
           >
-            <p className="font-display text-[clamp(2.4rem,3.4vw,3.4rem)] leading-none font-semibold tracking-[-0.02em] text-foreground">
+            <p className="font-display text-[1.7rem] leading-none font-semibold tracking-[-0.02em] text-foreground sm:text-[clamp(2.4rem,3.4vw,3.4rem)]">
               <CountUp
                 value={stat.value}
                 suffix={stat.suffix}
@@ -88,10 +88,10 @@ export function StatsBand({ service }: { service: Service }) {
                 delay={i * 120}
               />
             </p>
-            <p className="mt-2.5 text-[13.5px] font-semibold text-foreground">
+            <p className="mt-1.5 text-[12.5px] font-semibold text-foreground sm:mt-2.5 sm:text-[13.5px]">
               {stat.label}
             </p>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-secondary">
+            <p className="mt-0.5 text-[12px] leading-snug text-secondary sm:mt-1 sm:text-[12.5px] sm:leading-relaxed">
               {stat.hint}
             </p>
             <span
